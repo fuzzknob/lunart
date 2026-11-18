@@ -25,7 +25,7 @@ void _printLog(
 }) {
   final (ANSIColors, String) prefix = switch (type) {
     (.log) => (.green, '  LOG'),
-    (.debug) => (.cyan, 'DEBUG'),
+    (.debug) => (.black, 'DEBUG'),
     (.info) => (.blue, ' INFO'),
     (.warn) => (.yellow, ' WARN'),
     (.error) => (.red, 'ERROR'),

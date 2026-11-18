@@ -1,4 +1,5 @@
 import '../exceptions/exception.dart';
+import '../libs/log.dart';
 import '../types.dart';
 import '../request.dart';
 import '../response.dart';
@@ -10,27 +11,25 @@ Middleware errorHandler({
   return (Request request, Next next) async {
     try {
       return await next();
-    } on LunartException catch (e, stacktrace) {
+    } on LunartException catch (e, stackTrace) {
       if (e.log && logError) {
-        print(e);
-        print(stacktrace);
+        Log.error(e.message ?? 'Error: $e', stackTrace: stackTrace);
       }
 
       if (onError != null) {
-        final res = onError(e, stacktrace);
+        final res = onError(e, stackTrace);
 
         if (res != null) return res;
       }
 
       return _buildErrorResponse(e, request);
-    } catch (e, stacktrace) {
+    } catch (e, stackTrace) {
       if (logError) {
-        print(e);
-        print(stacktrace);
+        Log.error('Error: $e', stackTrace: stackTrace);
       }
 
       if (onError != null) {
-        final res = onError(e, stacktrace);
+        final res = onError(e, stackTrace);
 
         if (res != null) return res;
       }
@@ -40,7 +39,7 @@ Middleware errorHandler({
           statusCode: 500,
           message: 'There was an unknown error',
           error: e,
-          stackTrace: stacktrace,
+          stackTrace: stackTrace,
         ),
         request,
       );

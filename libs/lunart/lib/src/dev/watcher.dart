@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:async';
 
+import '../libs/log.dart';
+
 void watch(
   String mainFilePath, {
   String srcDirectoryPath = './lib',
@@ -52,7 +54,7 @@ void watch(
 
       serverProcess = await _startServerProcess(dartPath, mainFilePath);
 
-      print('${DateTime.now()}: Process Restarted!');
+      Log.log('Process restarted!');
       serverProcess.stdout.listen((out) => stdOutController.add(out));
     });
   }

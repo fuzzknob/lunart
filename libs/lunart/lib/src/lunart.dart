@@ -1,6 +1,7 @@
 import 'interfaces/plugin.dart';
 import 'plugins/base_plugin.dart';
 import 'enums/method.dart';
+import 'libs/log.dart';
 import 'server.dart';
 import 'router.dart';
 import 'types.dart';
@@ -162,7 +163,7 @@ class Lunart {
     );
 
     if (!silent) {
-      print('Started server at $host:$port');
+      Log.info('Started server at $host:$port');
     }
 
     return this;

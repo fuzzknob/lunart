@@ -217,9 +217,6 @@ class Request {
         return convert.utf8.decode(bodyBytes);
       }
     } catch (e, stacktrace) {
-      print(e);
-      print(stacktrace);
-
       throw BadRequestException(
         message: 'The request cannot be processed',
         error: e,

@@ -3,6 +3,7 @@ import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'interfaces/response_thief.dart';
+import 'libs/log.dart';
 import 'enums/method.dart';
 import 'interfaces/request_handler.dart';
 import 'exceptions/exception.dart';
@@ -200,12 +201,11 @@ class Server {
 
   void _handleServerError(
     Object? e,
-    StackTrace trace,
+    StackTrace stackTrace,
     HttpResponse httpResponse,
   ) async {
     try {
-      print(e);
-      print(trace);
+      Log.error('Error: $e', stackTrace: stackTrace);
 
       await writeResponse(
         Res.status(500).text('Internal Server Error'),

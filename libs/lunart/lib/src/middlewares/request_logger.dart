@@ -1,20 +1,28 @@
+import '../enums/method.dart';
 import '../exceptions/exception.dart';
 import '../request.dart';
 import '../response.dart';
 import '../types.dart';
+import '../libs/log.dart';
 
-enum _LogType { log, error }
+void _printRequestLog({
+  required Method method,
+  required int statusCode,
+  required String path,
+  required Duration elapsed,
+}) {
+  final message =
+      '[$method] $path $statusCode took ${elapsed.inMilliseconds}ms';
+  if (statusCode >= 500) {
+    return Log.error(message);
+  }
 
-void _printLog(String message, [_LogType type = _LogType.log]) {
-  final prefix = type == _LogType.error
-      ? '\x1B[31m[ERROR]\x1B[0m'
-      : '\x1B[32m[LOG]\x1B[0m';
-  print('$prefix $message');
+  Log.log(message);
 }
 
 Future requestLogger(Request request, Next next) async {
   final watch = Stopwatch()..start();
-  final startTime = DateTime.now();
+
   try {
     final response = await next();
     var statusCode = 200;
@@ -23,22 +31,29 @@ Future requestLogger(Request request, Next next) async {
       statusCode = response.statusCode;
     }
 
-    _printLog(
-      '${startTime.toString()} [${request.method}] ${request.path} $statusCode took ${watch.elapsed.inMilliseconds}ms',
-      statusCode == 500 ? _LogType.error : _LogType.log,
+    _printRequestLog(
+      method: request.method,
+      path: request.path,
+      elapsed: watch.elapsed,
+      statusCode: statusCode,
     );
 
     return response;
   } on LunartException catch (e) {
-    _printLog(
-      '${startTime.toString()} [${request.method}] ${request.path} ${e.statusCode} took ${watch.elapsed.inMilliseconds}ms',
-      e.statusCode == 500 ? _LogType.error : _LogType.log,
+    _printRequestLog(
+      method: request.method,
+      path: request.path,
+      elapsed: watch.elapsed,
+      statusCode: e.statusCode,
     );
+
     rethrow;
   } catch (e) {
-    _printLog(
-      '${startTime.toString()} [${request.method}] ${request.path} took ${watch.elapsed.inMilliseconds}ms',
-      _LogType.error,
+    _printRequestLog(
+      method: request.method,
+      path: request.path,
+      elapsed: watch.elapsed,
+      statusCode: 500,
     );
     rethrow;
   } finally {

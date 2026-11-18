@@ -10,6 +10,7 @@ import 'exceptions/bad_request_exception.dart';
 import 'interfaces/to_json.dart';
 import 'interfaces/response_thief.dart';
 import 'exceptions/exception.dart';
+import 'libs/log.dart';
 import 'response.dart';
 
 class IOWebSocketResponse implements ResponseThief {
@@ -83,8 +84,8 @@ class IOWebSocketResponse implements ResponseThief {
       }
 
       io.add(data);
-    } catch (e) {
-      print(e);
+    } catch (e, stackTrace) {
+      Log.error('Error: $e', stackTrace: stackTrace);
     }
   }
 
@@ -171,9 +172,9 @@ class WebSocketListener {
         if (event == WebSocketEvent.error) {
           listener(error, wsController);
         }
-      } catch (e) {
+      } catch (e, stackTrace) {
         // We basically ignore the error and don't create another error event as it can lead to infinite loop
-        print(e);
+        Log.error('Error: $e', stackTrace: stackTrace);
       }
     });
 

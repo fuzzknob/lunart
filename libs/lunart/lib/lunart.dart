@@ -35,6 +35,7 @@ export 'src/interfaces/to_json.dart';
 export 'src/interfaces/response_thief.dart';
 
 export 'src/libs/size.dart';
+export 'src/libs/log.dart';
 
 export 'src/middlewares/body_limit.dart';
 export 'src/middlewares/secure_headers.dart';

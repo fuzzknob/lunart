@@ -1,4 +1,5 @@
 import 'libs/path_trie.dart';
+import 'libs/log.dart';
 import 'enums/method.dart';
 import 'interfaces/request_handler.dart';
 import 'exceptions/not_found_exception.dart';
@@ -130,9 +131,8 @@ class Router implements RequestHandler {
       final mapKey = _createRouteMapKey(path, handler.method);
 
       if (routesMap.containsKey(mapKey)) {
-        // TODO: use a proper logger instead of print
-        print(
-          '\x1B[33m[WARN]\x1B[0m Route conflict during mount: ${handler.method} $path already exists and will be replaced.',
+        Log.warn(
+          'Route conflict during mount. ${handler.method} $path already exists and will be replaced.',
         );
       }
 

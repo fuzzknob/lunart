@@ -119,6 +119,19 @@ class Router implements RequestHandler {
     List<Middleware> middlewares = const [],
   }) => add(path, Method.query, handler, middlewares: middlewares);
 
+  Router on(
+    List<Method> methods,
+    String path,
+    Handler handler, {
+    List<Middleware> middlewares = const [],
+  }) {
+    for (final method in methods) {
+      add(path, method, handler, middlewares: middlewares);
+    }
+
+    return this;
+  }
+
   Router all(
     String path,
     Handler handler, {

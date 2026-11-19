@@ -131,6 +131,17 @@ class Lunart {
     return this;
   }
 
+  Lunart on(
+    List<Method> methods,
+    String path,
+    Handler handler, {
+    List<Middleware> middlewares = const [],
+  }) {
+    _router.on(methods, path, handler);
+
+    return this;
+  }
+
   Lunart ws(
     String path,
     WebSocketHandler handler, {

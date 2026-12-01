@@ -5,3 +5,7 @@ run = "dart test"
 [tasks.test_lunart]
 description = "Run the test suite for lunart project"
 run = "dart test libs/lunart/tests --chain-stack-traces"
+
+[shell_alias]
+le = "cd ./libs/lunart/examples"
+play = "cd ./playground"

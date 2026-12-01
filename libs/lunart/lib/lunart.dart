@@ -36,6 +36,7 @@ export 'src/interfaces/response_thief.dart';
 
 export 'src/libs/size.dart';
 export 'src/libs/log.dart';
+export 'src/libs/env.dart';
 
 export 'src/middlewares/body_limit.dart';
 export 'src/middlewares/secure_headers.dart';

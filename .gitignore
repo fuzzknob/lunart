@@ -1,7 +1,4 @@
-# https://dart.dev/guides/libraries/private-files
+# https://dart.dev/tools/private-files
 # Created by `dart pub`
 .dart_tool/
-.vscode
-playground/
-.idea
-.DS_Store
+playground
